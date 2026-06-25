@@ -35,6 +35,20 @@ export const toolSections = [
                     'A powerful, Markdown-based note-taking app for organizing thoughts, ideas, and knowledge locally on your device.',
                 url: 'https://obsidian.md/',
                 platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
+            },
+            {
+                name: 'Zotero',
+                description:
+                    'A free and open-source tool to collect, organize, annotate, cite, and share research.',
+                url: 'https://www.zotero.org/',
+                platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
+            },
+            {
+                name: 'Foliate',
+                description:
+                    'A free and open-source eBook reader for Linux with support for EPUB, MOBI, AZW, FB2, and comic formats, with a clean, distraction-free reading interface.',
+                url: 'https://johnfactotum.github.io/foliate/',
+                platforms: ['Linux']
             }
         ]
     },
@@ -115,6 +129,13 @@ export const toolSections = [
                     'A lightweight and efficient content blocker that removes ads, trackers, and malicious scripts across websites.',
                 url: 'https://ublockorigin.com',
                 platforms: ['Firefox', 'Chrome']
+            },
+            {
+                name: 'Zen',
+                description:
+                    'A privacy-focused, Firefox-based browser with a minimalist interface, workspaces, and split-view tabs designed to reduce distraction.',
+                url: 'https://zen-browser.app/',
+                platforms: ['macOS', 'Windows', 'Linux']
             }
         ]
     },
@@ -191,6 +212,13 @@ export const toolSections = [
                     'A great open source media player that can play almost any format.',
                 url: 'https://www.videolan.org/',
                 platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
+            },
+            {
+                name: 'Manim',
+                description:
+                    'A Python library for creating precise, programmatic mathematical animations, originally developed by 3Blue1Brown.',
+                url: 'https://www.manim.community/',
+                platforms: ['Windows', 'macOS', 'Linux']
             }
         ]
     },
