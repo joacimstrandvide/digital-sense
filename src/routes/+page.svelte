@@ -5,6 +5,7 @@
     let selected = 0
     let query = ''
 
+    // svelte-ignore legacy_mode_deprecated
     $: totalTools = toolSections.reduce((sum, s) => sum + s.tools.length, 0)
 
     $: filteredTools = query.trim()
@@ -14,38 +15,52 @@
                   t.description.toLowerCase().includes(query.toLowerCase())
           )
         : toolSections[selected].tools
+
+    function select(i) {
+        selected = i
+        query = ''
+    }
+
+    // Navigera mellan kategorier
+    function handleKeydown(event) {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
+        if (!step) return
+        event.preventDefault()
+        select((selected + step + toolSections.length) % toolSections.length)
+        event.currentTarget.parentElement.children[selected].focus()
+    }
 </script>
 
-<header class="hero">
-    <!-- Kategorier -->
-    <div class="stats">
-        <span>There are currently <strong>{totalTools}</strong> tools and <strong>{toolSections.length}</strong> categories available</span>
-    </div>
-</header>
-
-<nav class="tabs" aria-label="Tool categories">
+<!-- Kategorier -->
+<menu role="tablist" aria-label="Tool categories">
     {#each toolSections as section, i}
+        <!-- svelte-ignore event_directive_deprecated -->
         <button
-            class:active={i === selected}
-            on:click={() => {
-                selected = i
-                query = ''
-            }}
-            aria-current={i === selected ? 'page' : undefined}
+            type="button"
+            role="tab"
+            id="tab-{i}"
+            aria-selected={i === selected}
+            aria-controls="tool-panel"
+            tabindex={i === selected ? 0 : -1}
+            on:click={() => select(i)}
+            on:keydown={handleKeydown}
         >
             {section.title}
         </button>
     {/each}
-</nav>
+</menu>
 
-<main class="section">
+<div
+    class="panel"
+    role="tabpanel"
+    id="tool-panel"
+    aria-labelledby="tab-{selected}"
+>
     <div class="section-header">
         <h2>{toolSections[selected].title}</h2>
-        <span class="count"
-            >{filteredTools.length} tool{filteredTools.length !== 1
-                ? 's'
-                : ''}</span
-        >
+        <span>
+            {filteredTools.length} tool{filteredTools.length !== 1 ? 's' : ''}
+        </span>
     </div>
 
     {#if filteredTools.length > 0}
@@ -57,106 +72,39 @@
     {:else}
         <p class="empty">No match for "<em>{query}</em>" in this category.</p>
     {/if}
-</main>
+</div>
+
+<div class="status-bar">
+    <p class="status-bar-field">{totalTools} tools available</p>
+    <p class="status-bar-field">{toolSections.length} categories</p>
+</div>
 
 <style>
-    .hero {
-        max-width: 780px;
-        margin: 0 auto;
-        padding: 3rem 1.5rem 2rem;
-        border-bottom: 0.5px solid #e2e4e9;
-        font-family: 'Inter', sans-serif;
-    }
-
-    .stats {
-        display: flex;
-        gap: 1.5rem;
-        font-size: 0.8rem;
-        color: #7a8090;
-        font-family: 'Inter', sans-serif;
-    }
-
-    .stats strong {
-        font-weight: 600;
-        color: #0d0f14;
-    }
-
-    .tabs {
-        max-width: 780px;
-        margin: 0 auto;
-        padding: 0.9rem 1.5rem 0;
-        display: flex;
+    menu {
         flex-wrap: wrap;
-        gap: 6px;
-        border-bottom: 0.5px solid #e2e4e9;
-        font-family: 'Inter', sans-serif;
-    }
-
-    .tabs button {
-        padding: 5px 13px;
-        border-radius: 100px;
-        font-size: 0.8rem;
-        font-weight: 400;
-        cursor: pointer;
-        border: 0.5px solid transparent;
-        color: #565d6b;
-        background: transparent;
-        transition:
-            background 0.13s,
-            color 0.13s;
-        font-family: 'Inter', sans-serif;
-        margin-bottom: 0.6rem;
-    }
-
-    .tabs button:hover {
-        background: #f1f3f6;
-        color: #0d0f14;
-    }
-
-    .tabs button.active {
-        background: #0d0f14;
-        color: #fff;
-        border-color: #0d0f14;
-        font-weight: 500;
-    }
-
-    .section {
-        max-width: 780px;
-        margin: 0 auto;
-        padding: 1.75rem 1.5rem 2rem;
-        font-family: 'Inter', sans-serif;
+        row-gap: 4px;
+        padding-right: 0;
     }
 
     .section-header {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        margin-bottom: 1.1rem;
+        margin-bottom: 12px;
     }
 
     h2 {
-        font-size: 1rem;
-        font-weight: 600;
-        color: #0d0f14;
+        font-size: 14px;
         margin: 0;
-        font-family: 'Inter', sans-serif;
-    }
-
-    .count {
-        font-size: 0.8rem;
-        color: #aab0bb;
     }
 
     .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
         gap: 12px;
     }
 
     .empty {
-        font-size: 0.875rem;
-        color: #7a8090;
         padding: 2rem 0;
-        font-family: 'Inter', sans-serif;
     }
 </style>

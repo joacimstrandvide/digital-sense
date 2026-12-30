@@ -1,92 +1,89 @@
 <script>
+    // svelte-ignore legacy_mode_deprecated
     export let name
     export let description
     export let url
     export let platforms = []
 </script>
 
-<article class="card">
-    <h3>{name}</h3>
-    <p class="description">{description}</p>
+<article class="window card">
+    <div class="title-bar">
+        <h3 class="title-bar-text">{name}</h3>
+    </div>
+
+    <div class="window-body body">
+        <p class="description">{description}</p>
+
+        <a href={url} target="_blank" rel="noopener noreferrer" class="link">
+            Visit website
+        </a>
+    </div>
 
     {#if platforms.length > 0}
-        <div class="platforms">
+        <div class="status-bar platforms">
             {#each platforms as platform}
-                <span class="platform">{platform}</span>
+                <span class="status-bar-field">{platform}</span>
             {/each}
         </div>
     {/if}
-
-    <a href={url} target="_blank" rel="noopener noreferrer" class="link">
-        Visit website
-    </a>
 </article>
 
 <style>
     .card {
         display: flex;
         flex-direction: column;
-        gap: 0.55rem;
-        padding: 1.1rem 1.25rem;
-        border: 0.5px solid #e2e4e9;
-        border-radius: 14px;
-        background: #fff;
-        transition:
-            border-color 0.18s,
-            box-shadow 0.18s;
-    }
-
-    .card:hover {
-        border-color: #c4c7d0;
-        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
     }
 
     h3 {
         margin: 0;
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: #111;
-        line-height: 1.3;
+        font-size: 11px;
+    }
+
+    .body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 10px;
     }
 
     .description {
         margin: 0;
-        font-size: 0.82rem;
-        color: #565d6b;
-        line-height: 1.65;
+        line-height: 1.6;
         flex: 1;
     }
 
-    .platforms {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-        margin-top: 0.05rem;
-    }
-
-    .platform {
-        font-size: 10px;
-        padding: 2px 8px;
-        border-radius: 100px;
-        border: 0.5px solid #dde1e9;
-        color: #8a8f9a;
-        white-space: nowrap;
-    }
-
+    /* XP.css only styles real <button> elements, so the link copies the 98 look */
     .link {
-        margin-top: 0.3rem;
-        font-size: 0.82rem;
-        font-weight: 500;
+        align-self: flex-end;
+        padding: 5px 12px;
+        background: silver;
+        color: #222;
         text-decoration: none;
-        color: #2563eb;
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        width: fit-content;
-        transition: color 0.15s;
+        box-shadow:
+            inset -1px -1px #0a0a0a,
+            inset 1px 1px #fff,
+            inset -2px -2px grey,
+            inset 2px 2px #dfdfdf;
     }
 
-    .link:hover {
-        color: #1d4ed8;
+    .link:active {
+        box-shadow:
+            inset -1px -1px #fff,
+            inset 1px 1px #0a0a0a,
+            inset -2px -2px #dfdfdf,
+            inset 2px 2px grey;
+    }
+
+    .link:focus-visible {
+        outline: 1px dotted #000;
+        outline-offset: -4px;
+    }
+
+    .platforms {
+        flex-wrap: wrap;
+    }
+
+    .status-bar-field {
+        white-space: nowrap;
     }
 </style>

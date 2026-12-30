@@ -6,14 +6,14 @@ export const toolSections = [
             {
                 name: 'KeePassXC',
                 description:
-                    'A free and open-source password manager that securely stores all your passwords in an encrypted, password protected local file fully under your control.',
+                    'A free, open-source password manager. Your passwords are kept in an encrypted file on your own computer.',
                 url: 'https://keepassxc.org',
                 platforms: ['Windows', 'macOS', 'Linux']
             },
             {
                 name: 'Aegis Authenticator',
                 description:
-                    'A free and open-source two-factor authentication app that safely stores your OTP tokens offline on your device.',
+                    'A free, open-source app for two-factor login codes. Your codes are stored encrypted on your phone and work offline.',
                 url: 'https://getaegis.app',
                 platforms: ['Android']
             }
@@ -25,28 +25,28 @@ export const toolSections = [
             {
                 name: 'LibreOffice',
                 description:
-                    'A free and open-source office suite for documents, spreadsheets, and presentations, offering a strong alternative to Microsoft Office.',
+                    'A free, open-source office suite for documents, spreadsheets and presentations. A good alternative to Microsoft Office.',
                 url: 'https://libreoffice.org',
                 platforms: ['Windows', 'macOS', 'Linux']
             },
             {
                 name: 'Obsidian',
                 description:
-                    'A powerful, Markdown-based note-taking app for organizing thoughts, ideas, and knowledge locally on your device.',
+                    'A note-taking app that saves your notes as Markdown files on your own device. You can link notes together as your ideas grow.',
                 url: 'https://obsidian.md/',
                 platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
             },
             {
                 name: 'Zotero',
                 description:
-                    'A free and open-source tool to collect, organize, annotate, cite, and share research.',
+                    'A free, open-source tool that helps you save, organize and cite your research sources.',
                 url: 'https://www.zotero.org/',
                 platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
             },
             {
                 name: 'Foliate',
                 description:
-                    'A free and open-source eBook reader for Linux with support for EPUB, MOBI, AZW, FB2, and comic formats, with a clean, distraction-free reading interface.',
+                    'A clean, free and open-source e-book reader for Linux. Opens EPUB, MOBI, AZW3, FB2 and comic (CBZ) files.',
                 url: 'https://johnfactotum.github.io/foliate/',
                 platforms: ['Linux']
             }
@@ -58,84 +58,84 @@ export const toolSections = [
             {
                 name: 'Thunderbird',
                 description:
-                    'A free and open-source desktop email client that lets you manage multiple email accounts in one place with advanced customization.',
+                    'A free, open-source email app that collects all your accounts in one place and is easy to customize.',
                 url: 'https://thunderbird.net',
-                platforms: ['Windows', 'macOS', 'Linux']
+                platforms: ['Windows', 'macOS', 'Linux', 'Android']
             },
             {
                 name: 'SimpleLogin',
                 description:
-                    'A privacy service that lets you create email aliases to protect your real address from spam, tracking, and data breaches.',
+                    'Create email aliases so you can sign up for things without giving out your real address.',
                 url: 'https://simplelogin.io/',
                 platforms: ['Web', 'iOS', 'Android']
             },
             {
                 name: 'Proton Mail',
                 description:
-                    'A privacy-focused email provider with end-to-end encryption and strong security to keep your messages protected.',
+                    'An email service from Switzerland with end-to-end encryption between Proton users. It has a free plan.',
                 url: 'https://proton.me/mail',
-                platforms: ['Web', 'iOS', 'Android']
+                platforms: [
+                    'Web',
+                    'Windows',
+                    'macOS',
+                    'Linux',
+                    'iOS',
+                    'Android'
+                ]
             },
             {
                 name: 'Signal',
                 description:
-                    'A fully end-to-end encrypted messaging app for private chats, voice calls, and video calls, with a strong focus on privacy and security.',
+                    'A messaging app where chats, voice calls and video calls are all end-to-end encrypted.',
                 url: 'https://signal.org',
                 platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
             },
             {
                 name: 'Session',
                 description:
-                    'A privacy-focused messaging app inspired by Signal that routes messages over a decentralized network and removes phone-number identifiers.',
+                    'A private messenger that needs no phone number. It started as a fork of Signal and sends messages through a decentralized network.',
                 url: 'https://getsession.org',
                 platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
             }
         ]
     },
     {
-        title: 'Web Browsers & Online Privacy',
+        title: 'Web Browsers',
         tools: [
             {
                 name: 'LibreWolf',
                 description:
-                    'A privacy-enhanced Firefox fork designed to reduce telemetry, tracking, and data collection while browsing the web.',
+                    'A version of Firefox set up for privacy, with telemetry removed and stronger tracking protection.',
                 url: 'https://librewolf.net',
                 platforms: ['Windows', 'macOS', 'Linux']
             },
             {
                 name: 'Brave',
                 description:
-                    'A fast Chromium-based browser that blocks ads and trackers by default, helping make browsing faster, cleaner, and safer.',
+                    'A fast browser built on Chromium that blocks ads and trackers from the start.',
                 url: 'https://brave.com',
                 platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
             },
             {
                 name: 'Ladybird',
                 description:
-                    'An experimental, independent web browser project built with a strong focus on security, performance, and engine transparency.',
-                url: 'https://ladybird.dev',
+                    'A new browser with its own engine, not based on Chrome or Firefox. It is still in alpha, so expect bugs.',
+                url: 'https://ladybird.org',
                 platforms: ['Linux', 'macOS']
             },
             {
                 name: 'Tor Browser',
                 description:
-                    'A browser that routes your traffic through the Tor network to help you browse anonymously and protect your identity online.',
+                    'Browse more anonymously by sending your traffic through the Tor network. On iPhone, the Tor Project recommends Onion Browser.',
                 url: 'https://www.torproject.org',
-                platforms: ['Windows', 'macOS', 'Linux', 'Android', 'IOS']
+                platforms: ['Windows', 'macOS', 'Linux', 'Android']
             },
             {
                 name: 'uBlock Origin',
                 description:
-                    'A lightweight and efficient content blocker that removes ads, trackers, and malicious scripts across websites.',
-                url: 'https://ublockorigin.com',
-                platforms: ['Firefox', 'Chrome']
-            },
-            {
-                name: 'Zen',
-                description:
-                    'A privacy-focused, Firefox-based browser with a minimalist interface, workspaces, and split-view tabs designed to reduce distraction.',
-                url: 'https://zen-browser.app/',
-                platforms: ['macOS', 'Windows', 'Linux']
+                    'A lightweight blocker for ads and trackers. It no longer works in Chrome, where you can use uBlock Origin Lite instead.',
+                url: 'https://github.com/gorhill/uBlock',
+                platforms: ['Firefox']
             }
         ]
     },
@@ -145,21 +145,21 @@ export const toolSections = [
             {
                 name: 'DuckDuckGo',
                 description:
-                    "A privacy-focused search engine that doesn't track your searches or build a personal advertising profile.",
+                    "A search engine that doesn't track your searches or build a profile about you.",
                 url: 'https://duckduckgo.com',
                 platforms: ['Web', 'iOS', 'Android']
             },
             {
                 name: 'Brave Search',
                 description:
-                    'A privacy-respecting search engine with its own independent index, available with or without the Brave browser.',
+                    "A private search engine with its own index. You don't need the Brave browser to use it.",
                 url: 'https://search.brave.com',
                 platforms: ['Web']
             },
             {
                 name: 'Startpage',
                 description:
-                    'A privacy-centric search engine that delivers Google search results without tracking or profiling users.',
+                    'Get results from Google and Bing without being tracked or profiled.',
                 url: 'https://www.startpage.com/',
                 platforms: ['Web']
             }
@@ -171,14 +171,14 @@ export const toolSections = [
             {
                 name: 'Proton VPN',
                 description:
-                    'A secure, privacy-focused VPN service with strong encryption and a transparent security-first approach.',
+                    'A VPN from the makers of Proton Mail, with open-source apps and a free plan.',
                 url: 'https://protonvpn.com/',
                 platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
             },
             {
                 name: 'Mullvad',
                 description:
-                    'A highly privacy-focused VPN that avoids user tracking and allows anonymous account creation without emails or personal details.',
+                    'A paid VPN that asks for no email or personal details. You just get an account number.',
                 url: 'https://mullvad.net/',
                 platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
             }
@@ -190,7 +190,7 @@ export const toolSections = [
             {
                 name: 'LocalSend',
                 description:
-                    'A simple and secure way to share files between devices on the same network without using the cloud.',
+                    'Send files between devices on the same network, without going through the cloud.',
                 url: 'https://localsend.org',
                 platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
             }
@@ -202,39 +202,40 @@ export const toolSections = [
             {
                 name: 'Photopea',
                 description:
-                    'A completely free, browser-based image editor that works similarly to Photoshop and supports PSD and other common file formats.',
+                    'An image editor in your browser that works much like Photoshop and opens PSD files. Free with ads.',
                 url: 'https://www.photopea.com/',
                 platforms: ['Web']
             },
             {
                 name: 'VLC Media Player',
                 description:
-                    'A great open source media player that can play almost any format.',
+                    'A free, open-source media player that can play almost any format.',
                 url: 'https://www.videolan.org/',
                 platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android']
             },
             {
                 name: 'Manim',
                 description:
-                    'A Python library for creating precise, programmatic mathematical animations, originally developed by 3Blue1Brown.',
+                    'A Python library for making math animations with code.',
                 url: 'https://www.manim.community/',
                 platforms: ['Windows', 'macOS', 'Linux']
             }
         ]
     },
     {
-        title: 'Third-Party Apps',
+        title: 'Android App Stores',
         tools: [
             {
                 name: 'F-Droid',
                 description:
-                    'An alternative Android app store focused on free, open-source, and privacy-respecting applications.',
+                    'An app store for Android with only free and open-source apps.',
                 url: 'https://f-droid.org/',
                 platforms: ['Android']
             },
             {
                 name: 'Aurora Store',
-                description: 'An open source Play Store frontend.',
+                description:
+                    'An unofficial, open-source way to download apps from Google Play without the Play Store app.',
                 url: 'https://auroraoss.com/',
                 platforms: ['Android']
             }
