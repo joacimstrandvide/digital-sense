@@ -103,4 +103,11 @@
     .note-actions {
         text-align: center;
     }
+
+    .note p {
+        font-family: Verdana, Tahoma, sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: auto;
+    }
 </style>
